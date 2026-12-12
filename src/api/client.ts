@@ -261,6 +261,29 @@ export async function getTelemetryRange(
   };
 }
 
+export type MoPhongStatus = {
+  chay: boolean;
+  muc: "thap" | "trung_binh" | "cao" | "khan_cap";
+  can_ho: string[];
+  so_ban_tin: number;
+};
+
+export async function getMoPhong(signal?: AbortSignal): Promise<MoPhongStatus> {
+  return request<MoPhongStatus>("/telemetry/mo_phong", {}, signal);
+}
+
+export async function setMoPhong(body: {
+  chay: boolean;
+  can_ho?: string[];
+  muc?: MoPhongStatus["muc"];
+}): Promise<MoPhongStatus> {
+  return request<MoPhongStatus>("/telemetry/mo_phong", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
 export async function getApartmentReadings(signal: AbortSignal, prefix?: string): Promise<TelemetryRow[]> {
   const query = prefix ? `?${new URLSearchParams({ toa: prefix })}` : "";
   const rows = (await request<{ du_lieu: TelemetryRow[] }>(`/telemetry/can_ho${query}`, {}, signal)).du_lieu;

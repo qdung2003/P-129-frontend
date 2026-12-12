@@ -181,7 +181,7 @@ function IncidentHistoryResults({
       ) : (
         <EmptyState
           title={reconciliation ? "Chưa có sự cố cần đối soát" : "Chưa có sự cố phù hợp"}
-          message={reconciliation ? "Các yêu cầu cần xác nhận sẽ xuất hiện ở đây." : "Đổi bộ lọc để xem các sự cố khác."}
+          message={reconciliation ? "Khi có sự cố chờ duyệt hoặc thiếu kết quả thực thi, chúng sẽ xuất hiện ở đây." : "Đổi bộ lọc để xem các sự cố khác."}
           action={<button type="button" className="btn btn--secondary" onClick={history.refresh}>Tải lại</button>} />
       )}
       {selected ? <IncidentRecordDialog incident={selected} onClose={() => setSelected(null)} /> : null}
@@ -200,7 +200,7 @@ export function ReconciliationPage() {
       <div className="page-head">
         <div>
           <h1>Cần đối soát</h1>
-          <p className="page-head__subtitle">Kiểm tra sự cố đã duyệt thiếu kết quả thực thi và yêu cầu chưa xác nhận từ tab này.</p>
+          <p className="page-head__subtitle">Sự cố còn chờ duyệt, đã duyệt thiếu kết quả thực thi, và yêu cầu chưa xác nhận từ tab này.</p>
         </div>
       </div>
       <IncidentHistoryResults reconciliation />

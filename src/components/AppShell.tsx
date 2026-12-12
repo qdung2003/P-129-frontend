@@ -62,7 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               href="/mqtt-demo"
               className={pathname === "/mqtt-demo" ? "nav__link is-active" : "nav__link"}
             >
-              Demo MQTT
+              Mô phỏng cảm biến
             </AppLink>
             {isBql ? (
               <AppLink
