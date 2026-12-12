@@ -355,7 +355,7 @@ export function HitlModal({
                   onClick={() => { setError(null); setStep("reject"); }}>
                   <XIcon size={16} /> Không đồng ý
                 </button>
-                <button type="button" className="btn btn--primary"
+                <button type="button" className="btn btn--success"
                   onClick={() => { setError(null); setReviewed(proposals); setStep("confirm"); }}>
                   <CheckIcon size={16} /> {proposals.length ? "Đồng ý" : "Xác nhận đã xem"}
                 </button>
@@ -367,13 +367,13 @@ export function HitlModal({
                   onClick={() => { setError(null); setStep("proposal"); }}>
                   Quay lại
                 </button>
-                <button type="button" className="btn btn--primary"
+                <button type="button" className={`btn ${step === "confirm" ? "btn--success" : "btn--primary"}`}
                   disabled={pending !== null || proposalsChanged || (step === "reject" && !reason.trim())}
                   onClick={() => void decide(step === "confirm" ? "approve" : "reject")}>
                   {pending ? <span className="spinner" aria-hidden="true" /> : null}
                   {pending
                     ? "Đang gửi..."
-                    : step === "confirm" ? "Xác nhận đồng ý" : "Xác nhận từ chối"}
+                    : step === "confirm" ? "Đồng ý" : "Xác nhận từ chối"}
                 </button>
               </>
             )}

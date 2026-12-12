@@ -924,6 +924,16 @@ p {
   background: #0b4c48;
 }
 
+.btn--success {
+  background: var(--safe);
+  color: white;
+  box-shadow: 0 12px 24px -16px rgba(21, 128, 61, 0.9);
+}
+
+.btn--success:hover:not(:disabled) {
+  background: #166534;
+}
+
 .btn--secondary {
   border-color: var(--line-strong);
   background: white;
