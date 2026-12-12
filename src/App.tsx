@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { describeApiError, getPendingIncidents, isDecisionLocked } from "./api/client";
+import { describeApiError, getPendingIncidents } from "./api/client";
 import type { Incident } from "./api/types";
 import { HitlModal } from "./components/HitlModal";
 import { usePolling, type PollingState } from "./hooks/usePolling";
@@ -37,10 +37,11 @@ function MonitoringApp() {
   const [dismissed, setDismissed] = useState<Set<number>>(() => new Set());
   // Backend đã giới hạn theo quyền: cư dân nhận sự cố của căn mình và hành lang chung.
   const incidents = usePolling(getPendingIncidents, 3000);
-  const incident = isBql && pathname !== "/" ? incidents.data?.find((item) =>
-    !dismissed.has(item.su_kien_id)
-    && !(pathname === "/can-doi-soat" && isDecisionLocked(item.su_kien_id))
-  ) : undefined;
+  // Không bật hộp thoại cảnh báo trên màn đối soát: dialog native khoá cả trang nên bảng không
+  // tương tác được (trông như không render). Trang tổng quan đã có thẻ sự cố chờ duyệt.
+  const incident = isBql && pathname !== "/" && pathname !== "/can-doi-soat"
+    ? incidents.data?.find((item) => !dismissed.has(item.su_kien_id))
+    : undefined;
 
   const dismiss = (id: number) => {
     setDismissed((previous) => new Set(previous).add(id));

@@ -150,10 +150,10 @@ function IncidentHistoryResults({
               <tbody>
                 {rows.map((item) => {
                   const severity = severityFromIncident(item);
-                  const status = STATUS[item.trang_thai];
+                  const status = STATUS[item.trang_thai] ?? STATUS.cho_phe_duyet;
                   return (
                     <tr key={item.su_kien_id}>
-                      <td>{formatDateTime(item.bang_chung[0]?.thoi_gian)}</td>
+                      <td>{formatDateTime(item.bang_chung?.[0]?.thoi_gian)}</td>
                       <td>{positionName(item.can_ho)}</td>
                       <td><span className={`pill pill--${severity.tone}`}>{severity.key === "cao" ? "Cao" : severity.label}</span></td>
                       <td>{incidentReason(item.phan_tich)}</td>
